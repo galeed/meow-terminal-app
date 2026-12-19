@@ -44,6 +44,30 @@ export const distroPages: ManualPage[] = [
       },
       {
         kind: "h",
+        text: "Órdenes propias de Ubuntu",
+      },
+      {
+        kind: "p",
+        text: "Estas no están en Arch, Fedora ni Alpine. La consola de práctica de esta página las acepta y, si las escribes en otra distro, dice que no existen.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "snap list", desc: "Snaps instalados. El canal no es apt." },
+          { cmd: "snap find firefox", desc: "Busca en la tienda Snap." },
+          { cmd: "sudo snap install firefox", desc: "Instala desde Snap, no desde el archivo deb." },
+          { cmd: "sudo snap refresh", desc: "Actualiza los snaps, aparte de apt upgrade." },
+          { cmd: "ufw status", desc: "Estado del cortafuegos que Ubuntu documenta." },
+          { cmd: "sudo ufw allow 22/tcp", desc: "Abre un puerto. Léelo antes de decir que sí." },
+          { cmd: "ubuntu-drivers devices", desc: "Controladores adicionales, sobre todo de vídeo." },
+          { cmd: "sudo add-apt-repository ppa:ejemplo/ppa", desc: "Añade un archivo personal. No es un gesto de Debian puro." },
+          { cmd: "sudo do-release-upgrade", desc: "Salta a la siguiente versión de Ubuntu." },
+          { cmd: "aa-status", desc: "Perfiles de AppArmor, la seguridad que usa Ubuntu en vez de SELinux." },
+          { cmd: "pro status", desc: "Si la máquina tiene Ubuntu Pro." },
+        ],
+      },
+      {
+        kind: "h",
         text: "En el escritorio",
       },
       {
@@ -101,6 +125,26 @@ export const distroPages: ManualPage[] = [
           { cmd: "sudo apt full-upgrade", desc: "La actualización completa recomendada en Debian." },
           { cmd: "apt policy nginx", desc: "De qué repositorio saldría el paquete." },
           { cmd: "sudo tasksel", desc: "Añade un escritorio u otro conjunto, como en el instalador." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Órdenes propias de Debian",
+      },
+      {
+        kind: "p",
+        text: "Debian comparte apt con Ubuntu, pero no trae snap ni el salto de versión de Canonical. En la consola de práctica, snap responde que no está.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "apt-cache policy nginx", desc: "De qué rama y repositorio sale el candidato." },
+          { cmd: "dpkg -l", desc: "Lo que dpkg tiene registrado, con su estado." },
+          { cmd: "dpkg -L bash", desc: "Archivos que instaló ese paquete." },
+          { cmd: "sudo aptitude", desc: "Frontal alternativo: resuelve conflictos con más preguntas." },
+          { cmd: "apt-file search libssl.so", desc: "Qué paquete trae un archivo. Hay que actualizar su índice aparte." },
+          { cmd: "reportbug nginx", desc: "Abre un informe de fallo contra el paquete Debian." },
+          { cmd: "cat /etc/debian_version", desc: "stable pone un número. testing y sid, el nombre de la rama." },
         ],
       },
       {
@@ -168,6 +212,27 @@ export const distroPages: ManualPage[] = [
       },
       {
         kind: "h",
+        text: "Órdenes propias de Fedora",
+      },
+      {
+        kind: "p",
+        text: "No hay apt ni pacman. dnf y SELinux son el paisaje. La consola de práctica de Fedora rechaza los gestores de las otras familias.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "dnf group list", desc: "Entornos de escritorio empaquetados como grupo." },
+          { cmd: "sudo dnf group install 'KDE Plasma Workspaces'", desc: "Instala un spin sin cambiar de ISO." },
+          { cmd: "rpm -q bash", desc: "Pregunta al formato rpm, por debajo de dnf." },
+          { cmd: "sudo dnf system-upgrade download", desc: "Prepara el salto a la siguiente versión de Fedora." },
+          { cmd: "flatpak remotes", desc: "Tiendas Flatpak. Flathub se añade aparte, no viene impuesto." },
+          { cmd: "rpm-ostree status", desc: "En Silverblue y Kinoite. En la Fedora clásica no es el gestor del día a día." },
+          { cmd: "ls -Z /etc", desc: "Contextos de SELinux, la columna extra." },
+          { cmd: "sudo setenforce 0", desc: "Apaga la política hasta reiniciar. No es el arreglo." },
+        ],
+      },
+      {
+        kind: "h",
         text: "En el escritorio",
       },
       {
@@ -225,6 +290,25 @@ export const distroPages: ManualPage[] = [
           { cmd: "sudo pacman -S firefox", desc: "Instala." },
           { cmd: "sudo pacman -Rns firefox", desc: "Quita el paquete y las dependencias que quedaron huérfanas." },
           { cmd: "pacman -Qe", desc: "Lo que instalaste tú, no las dependencias." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Órdenes propias de Arch",
+      },
+      {
+        kind: "p",
+        text: "pacman no existe en las otras consolas de este manual. yay y paru tampoco vienen instalados: si los escribes aquí, la práctica te dice que no están.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "pacman -Qi bash", desc: "Ficha de un paquete ya instalado." },
+          { cmd: "pacman -F nombre.so", desc: "Qué paquete oficial trae ese archivo. Puede pedir sincronizar el índice." },
+          { cmd: "sudo pacman -Rns paquete", desc: "Quita el paquete y las dependencias que se quedaron huérfanas." },
+          { cmd: "makepkg -si", desc: "Construye un PKGBUILD del directorio actual y lo instala." },
+          { cmd: "sudo pacman-key --refresh-keys", desc: "Actualiza las firmas de los repositorios." },
+          { cmd: "yay -S paquete", desc: "Un helper del AUR. No es parte de Arch y no está en la consola base." },
         ],
       },
       {
@@ -542,6 +626,27 @@ export const distroPages: ManualPage[] = [
       },
       {
         kind: "h",
+        text: "Órdenes propias de RHEL",
+      },
+      {
+        kind: "p",
+        text: "Comparte dnf con Fedora y añade la suscripción, Cockpit y podman como camino documentado. apt y pacman no existen en esta consola.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "subscription-manager identity", desc: "A qué cuenta y qué sistema está registrada la máquina." },
+          { cmd: "sudo subscription-manager repos --list", desc: "Repositorios que la suscripción habilita." },
+          { cmd: "sudo yum update", desc: "El nombre viejo. En RHEL reciente llama a dnf." },
+          { cmd: "rpm -qa", desc: "Todo lo que el formato rpm tiene instalado." },
+          { cmd: "podman ps", desc: "Contenedores. Red Hat documenta podman, no Docker." },
+          { cmd: "podman run --rm ubi9 cat /etc/redhat-release", desc: "Un contenedor de la imagen Universal Base Image, si la máquina puede bajarla." },
+          { cmd: "sudo systemctl enable --now cockpit.socket", desc: "Deja la consola web escuchando." },
+          { cmd: "getenforce", desc: "SELinux forma parte del producto. Debe decir Enforcing." },
+        ],
+      },
+      {
+        kind: "h",
         text: "En el escritorio",
       },
       {
@@ -600,6 +705,26 @@ export const distroPages: ManualPage[] = [
           { cmd: "sudo zypper install htop", desc: "Instala." },
           { cmd: "zypper search htop", desc: "Busca." },
           { cmd: "sudo yast", desc: "Abre YaST en texto, dentro de la terminal." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Órdenes propias de openSUSE",
+      },
+      {
+        kind: "p",
+        text: "zypper, YaST y snapper no se usan en las otras distros de este manual. dup y update no son intercambiables.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "zypper lr", desc: "Lista los repositorios configurados." },
+          { cmd: "sudo zypper ar URL alias", desc: "Añade un repositorio." },
+          { cmd: "sudo zypper dup", desc: "Salto de instantánea. Es el gesto de Tumbleweed, no el de Leap." },
+          { cmd: "sudo zypper patch", desc: "Aplica parches marcados, más estrecho que update." },
+          { cmd: "sudo yast2 users", desc: "Un módulo gráfico concreto. yast a secas abre el texto." },
+          { cmd: "snapper list", desc: "Instantáneas de Btrfs que el instalador deja preparadas." },
+          { cmd: "sudo snapper rollback N", desc: "Vuelve a una instantánea. Hay que saber el número." },
         ],
       },
       {
@@ -667,6 +792,26 @@ export const distroPages: ManualPage[] = [
       },
       {
         kind: "h",
+        text: "Órdenes propias de Mint",
+      },
+      {
+        kind: "p",
+        text: "La base es apt, como Ubuntu, pero snap no responde: Mint lo quita. Lo propio son inxi, Timeshift y las herramientas mint*.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "inxi -Fxz", desc: "Informe de hardware, sin mostrar datos de red sensibles." },
+          { cmd: "timeshift --list", desc: "Instantáneas del sistema. No incluye tus documentos si así lo configuraste." },
+          { cmd: "sudo timeshift --create", desc: "Crea una instantánea antes de un cambio grande." },
+          { cmd: "mintupdate", desc: "Abre el gestor de actualizaciones, el mismo de la bandeja." },
+          { cmd: "mintreport", desc: "Informes del sistema y de los fallos que Mint recoge." },
+          { cmd: "cinnamon --version", desc: "La versión del escritorio, no la de Ubuntu." },
+          { cmd: "snap list", desc: "En Mint esta orden no está. La práctica te lo dice en vez de buscar un paquete." },
+        ],
+      },
+      {
+        kind: "h",
         text: "En el escritorio",
       },
       {
@@ -726,6 +871,28 @@ export const distroPages: ManualPage[] = [
           { cmd: "apk search htop", desc: "Busca." },
           { cmd: "rc-service sshd status", desc: "Estado de un servicio OpenRC." },
           { cmd: "rc-update add sshd", desc: "Lo deja en el arranque, en el runlevel default." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Órdenes propias de Alpine",
+      },
+      {
+        kind: "p",
+        text: "apk y OpenRC sustituyen a apt, dnf, pacman y systemctl. En esta consola, systemctl responde que uses rc-service.",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "apk info htop", desc: "Ficha de un paquete, sin instalarlo." },
+          { cmd: "apk policy htop", desc: "De qué repositorio saldría." },
+          { cmd: "apk del htop", desc: "Lo quita. En Alpine muchas de estas órdenes se hacen como root." },
+          { cmd: "rc-status", desc: "Servicios del runlevel actual." },
+          { cmd: "rc-service sshd restart", desc: "Reinicia un servicio. No es systemctl restart." },
+          { cmd: "rc-update del sshd", desc: "Lo saca del arranque." },
+          { cmd: "setup-desktop", desc: "Pregunta gnome, plasma, xfce, mate, sway o lxqt e instala el elegido." },
+          { cmd: "setup-alpine", desc: "El instalador. Dentro de un sistema ya instalado no vuelve a empezar." },
+          { cmd: "systemctl status", desc: "No existe aquí. La práctica señala OpenRC." },
         ],
       },
       {

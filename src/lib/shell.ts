@@ -8,6 +8,7 @@ import {
   type DirId,
 } from "@/data";
 import type { Block, ManualPage } from "@/data/types";
+import { isDistro } from "@/lib/practice";
 
 export type Cwd = { kind: "dir"; id: DirId } | { kind: "page"; id: string };
 
@@ -17,7 +18,8 @@ export type ShellEffect =
   | { type: "clear" }
   | { type: "gui" }
   | { type: "page"; id: string }
-  | { type: "note"; pageId: string; text: string };
+  | { type: "note"; pageId: string; text: string }
+  | { type: "practice"; id: string };
 
 export type ShellResult = {
   lines: OutLine[];
@@ -182,6 +184,7 @@ export function runCommand(raw: string, cwd: Cwd, ctx: { pageId: string; notes: 
         { tone: "cmd", text: "buscar texto       buscar en el manual" },
         { tone: "cmd", text: "nota texto         guardar una nota en la página actual" },
         { tone: "cmd", text: "notas              listar notas" },
+        { tone: "cmd", text: "practica distro    consola de esa distro (ubuntu, debian, fedora…)" },
         { tone: "cmd", text: "gui                volver al escritorio" },
         { tone: "cmd", text: "clear              limpiar" },
         { tone: "dim", text: "whoami, uname, date y echo también responden." },
@@ -272,13 +275,24 @@ export function runCommand(raw: string, cwd: Cwd, ctx: { pageId: string; notes: 
     };
   }
 
+  if (lower === "practica" || lower === "práctica" || lower === "distro") {
+    const id = (args[0] ?? "").toLowerCase();
+    if (!isDistro(id)) {
+      return {
+        cwd,
+        lines: [{ tone: "warn", text: "uso: practica ubuntu|debian|fedora|arch|redhat|opensuse|mint|alpine" }],
+      };
+    }
+    return { cwd, lines: [], effect: { type: "practice", id } };
+  }
+
   if (["pacman", "apt", "dnf", "zypper", "apk", "systemctl", "chmod", "chown"].includes(lower)) {
     return {
       cwd,
       lines: [
         {
           tone: "warn",
-          text: `${lower} no se ejecuta en este lector. abre man paquetes o man permisos, y cópialo en tu máquina.`,
+          text: `${lower} no corre en el lector del manual. escribe practica ${lower === "pacman" ? "arch" : lower === "dnf" ? "fedora" : lower === "zypper" ? "opensuse" : lower === "apk" ? "alpine" : "ubuntu"} para ensayarlo.`,
         },
       ],
     };

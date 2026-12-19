@@ -25,11 +25,20 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root modal={false} open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="overlay" />
+        <div
+          className="overlay"
+          aria-hidden="true"
+          onPointerDown={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onOpenChange(false);
+          }}
+        />
         <Dialog.Content
           className="palette"
+          onCloseAutoFocus={(event) => event.preventDefault()}
           onKeyDown={(event) => {
             if (event.key === "ArrowDown") {
               event.preventDefault();

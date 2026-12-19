@@ -10,15 +10,22 @@ export type Note = {
 };
 
 type Mode = "gui" | "cli";
+export type CursorShape = "block" | "beam" | "underline";
 
 type State = {
   pageId: string;
   mode: Mode;
   notes: Note[];
   draft: string;
+  practice: string | null;
+  cursorShape: CursorShape;
+  cursorBlink: boolean;
   setPage: (id: string) => void;
   setMode: (mode: Mode) => void;
   setDraft: (draft: string) => void;
+  setPractice: (id: string | null) => void;
+  setCursorShape: (shape: CursorShape) => void;
+  setCursorBlink: (blink: boolean) => void;
   addNote: (pageId: string, text: string) => string | null;
   updateNote: (id: string, text: string) => void;
   removeNote: (id: string) => void;
@@ -33,9 +40,15 @@ export const useMeow = create<State>()(
       mode: "gui",
       notes: [],
       draft: "",
+      practice: null,
+      cursorShape: "block",
+      cursorBlink: true,
       setPage: (pageId) => set({ pageId }),
       setMode: (mode) => set({ mode }),
       setDraft: (draft) => set({ draft }),
+      setPractice: (practice) => set({ practice }),
+      setCursorShape: (cursorShape) => set({ cursorShape }),
+      setCursorBlink: (cursorBlink) => set({ cursorBlink }),
       addNote: (pageId, text) => {
         const clean = text.trim();
         if (!clean || clean.length > MAX) return null;
@@ -69,6 +82,8 @@ export const useMeow = create<State>()(
         pageId: state.pageId,
         mode: state.mode,
         notes: state.notes,
+        cursorShape: state.cursorShape,
+        cursorBlink: state.cursorBlink,
       }),
     },
   ),
