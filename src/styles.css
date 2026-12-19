@@ -451,6 +451,25 @@
     color: var(--color-fg);
   }
 
+  .practice-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 50%, var(--color-line));
+    background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  }
+
+  .practice-cta p {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
   .related {
     display: flex;
     flex-wrap: wrap;
@@ -755,29 +774,79 @@
     box-shadow: inset 2px 0 0 var(--color-primary);
   }
 
+  .cursor-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .cli-entry {
+    position: relative;
+    flex: 1 1 100%;
+    min-height: 2.75rem;
+  }
+
+  .cli-visual {
+    min-height: 2.75rem;
+    padding: 0.35rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+
+  .cli-ghost {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .cli-ghost:focus {
+    outline: none;
+  }
+
+  .kcursor {
+    display: inline-block;
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+
+  .kcursor.shape-block {
+    min-width: 0.62em;
+  }
+
+  .kcursor.shape-beam {
+    width: 2px;
+    height: 1.05em;
+    vertical-align: text-bottom;
+  }
+
+  .kcursor.shape-underline {
+    width: 0.62em;
+    height: 2px;
+    vertical-align: baseline;
+  }
+
+  .kcursor.is-blink {
+    animation: konsole-blink 1.06s steps(1, end) infinite;
+  }
+
   .cli-prompt {
     flex: 0 1 auto;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .cli-form input {
-    flex: 1 1 12rem;
-    min-width: 0;
-    min-height: 2.75rem;
-    border: none;
-    background: transparent;
-    color: var(--color-fg);
-    font: inherit;
-    font-size: 16px;
-    line-height: 1.4;
-    padding: 0.35rem 0;
-  }
-
-  .cli-form input:focus {
-    outline: none;
   }
 
   .sr {
@@ -888,7 +957,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .kcursor.is-blink:not(.opt-in) {
+    animation: none;
+  }
+
   * {
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes konsole-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { getPage } from "@/data";
 import type { ManualPage } from "@/data/types";
 import { openPage } from "@/lib/navigate";
+import { isDistro } from "@/lib/practice";
 import { useMeow } from "@/lib/store";
 
 export function ManView({ page }: { page: ManualPage }) {
@@ -41,6 +42,21 @@ export function ManView({ page }: { page: ManualPage }) {
       <div className="rule" />
       <h1 className="page-title">{page.title}</h1>
       <p className="blurb">{page.blurb}</p>
+      {page.group === "distros" && isDistro(page.id) ? (
+        <div className="practice-cta">
+          <p>Consola de ejercicios de esta distro. No ejecuta nada en tu máquina.</p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              useMeow.getState().setPractice(page.id);
+              useMeow.getState().setMode("cli");
+            }}
+          >
+            Practicar consola
+          </button>
+        </div>
+      ) : null}
       <div className="prose">
         {page.blocks.map((block, index) => {
           if (block.kind === "h") return <h2 key={index}>{block.text}</h2>;

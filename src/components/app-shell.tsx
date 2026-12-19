@@ -9,11 +9,14 @@ import { NotesPanel } from "@/components/notes-panel";
 import { SearchDialog } from "@/components/search-dialog";
 import { useMeow } from "@/lib/store";
 import { cwdPath, type Cwd } from "@/lib/shell";
+import { isDistro } from "@/lib/practice";
 
 export function AppShell() {
   const pageId = useMeow((state) => state.pageId);
   const mode = useMeow((state) => state.mode);
   const setMode = useMeow((state) => state.setMode);
+  const setPractice = useMeow((state) => state.setPractice);
+  const practice = useMeow((state) => state.practice);
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cwd, setCwd] = useState<Cwd>({ kind: "dir", id: "home" });
@@ -47,13 +50,17 @@ export function AppShell() {
       const hash = window.location.hash.replace(/^#\/?/, "");
       if (hash && getPage(hash)) {
         useMeow.getState().setPage(hash);
+        useMeow.getState().setMode("gui");
         return;
       }
       if (!getPage(useMeow.getState().pageId)) useMeow.getState().setPage("inicio");
     })();
     const onHash = () => {
       const hash = window.location.hash.replace(/^#\/?/, "");
-      if (hash && getPage(hash)) useMeow.getState().setPage(hash);
+      if (hash && getPage(hash)) {
+        useMeow.getState().setPage(hash);
+        useMeow.getState().setMode("gui");
+      }
     };
     window.addEventListener("hashchange", onHash);
     return () => {
@@ -92,11 +99,18 @@ export function AppShell() {
 
   function enterCli() {
     if (page) setCwd({ kind: "page", id: page.id });
+    setPractice(page && page.group === "distros" && isDistro(page.id) ? page.id : null);
     setMode("cli");
   }
 
   const where =
-    mode === "cli" ? cwdPath(cwd) : page ? `~/${dirForGroup(page.group)}/${page.id}` : "~";
+    mode === "cli" && practice
+      ? `práctica/${practice}`
+      : mode === "cli"
+        ? cwdPath(cwd)
+        : page
+          ? `~/${dirForGroup(page.group)}/${page.id}`
+          : "~";
 
   return (
     <div className="shell">

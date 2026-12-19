@@ -421,9 +421,91 @@ export const corePages: ManualPage[] = [
         ],
       },
       {
+        kind: "h",
+        text: "Disco y copias",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "df -h", desc: "Espacio libre por sistema de archivos." },
+          { cmd: "du -sh *", desc: "Cuánto ocupa cada cosa del directorio." },
+          { cmd: "lsblk", desc: "Discos y particiones, en árbol." },
+          { cmd: "findmnt", desc: "Qué hay montado y dónde." },
+          { cmd: "mount", desc: "Lista montajes. Montar un disco pide la ruta y, a menudo, sudo." },
+          { cmd: "rsync -av --dry-run origen/ destino/", desc: "Muestra qué copiaría. Sin --dry-run, copia de verdad." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Comprimir",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "tar -czf copia.tar.gz carpeta", desc: "Empaqueta y comprime con gzip." },
+          { cmd: "tar -xzf copia.tar.gz", desc: "Extrae ese archivo." },
+          { cmd: "tar -tf copia.tar.gz", desc: "Lista el contenido sin extraer." },
+          { cmd: "gzip archivo", desc: "Comprime un archivo y le pone .gz." },
+          { cmd: "zip -r paquete.zip carpeta", desc: "Zip, si el paquete zip está instalado." },
+          { cmd: "unzip paquete.zip", desc: "Extrae el zip en el directorio actual." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Sesión y sistema",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "whoami", desc: "Tu usuario." },
+          { cmd: "id", desc: "uid, gid y grupos." },
+          { cmd: "groups", desc: "Solo los grupos." },
+          { cmd: "w", desc: "Quién tiene sesión y qué está corriendo." },
+          { cmd: "uptime", desc: "Tiempo encendido y carga." },
+          { cmd: "free -h", desc: "Memoria, en unidades legibles." },
+          { cmd: "uname -a", desc: "Núcleo y arquitectura." },
+          { cmd: "hostnamectl", desc: "Nombre de la máquina, sistema y chasis. Lo da systemd." },
+          { cmd: "timedatectl", desc: "Hora y zona. También de systemd." },
+          { cmd: "lscpu", desc: "El procesador." },
+          { cmd: "lsmod", desc: "Módulos del núcleo cargados." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "Texto del día a día",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "diff -u viejo nuevo", desc: "Qué cambió, en formato unificado." },
+          { cmd: "tee archivo", desc: "Copia la entrada a un archivo y también a la pantalla." },
+          { cmd: "tr 'a-z' 'A-Z'", desc: "Traduce caracteres. Lee de la entrada, no de un archivo." },
+          { cmd: "xargs", desc: "Convierte líneas en argumentos de otra orden." },
+          { cmd: "basename /ruta/archivo.txt", desc: "Solo el nombre, sin directorios." },
+          { cmd: "dirname /ruta/archivo.txt", desc: "Solo el directorio." },
+          { cmd: "realpath archivo", desc: "La ruta absoluta, siguiendo enlaces." },
+          { cmd: "nl archivo", desc: "Numera las líneas." },
+        ],
+      },
+      {
+        kind: "h",
+        text: "La shell misma",
+      },
+      {
+        kind: "cmds",
+        items: [
+          { cmd: "history", desc: "Las órdenes de esta sesión, numeradas." },
+          { cmd: "!!", desc: "Repite la última. sudo !! la repite como administrador." },
+          { cmd: "alias ll='ls -la'", desc: "Un atajo. Para dejarlo, va en ~/.bashrc." },
+          { cmd: "env", desc: "Variables de entorno." },
+          { cmd: "export EDITOR=nano", desc: "Deja una variable para los procesos hijos." },
+          { cmd: "type ls", desc: "Si es binario, alias o función." },
+        ],
+      },
+      {
         kind: "note",
         tone: "tip",
-        text: "rm, mv sobre un destino existente y un redireccionamiento con > no preguntan. ls del destino, antes, es la revisión barata.",
+        text: "El gestor de paquetes no está en esta lista: cambia con la distro. Cada página de distribución tiene las órdenes propias, y un botón para ensayarlas en una consola que no toca tu máquina. rm y mv tampoco preguntan: mira el destino antes.",
       },
     ],
   },
@@ -610,7 +692,7 @@ export const corePages: ManualPage[] = [
     blocks: [
       {
         kind: "p",
-        text: "Un paquete es un archivo más metadatos: versión, dependencias y archivos que posee. El gestor resuelve el árbol, lo descarga de los repositorios de la distro y lo registra. Mezclar instaladores sueltos con el gestor es la forma habitual de dejar el sistema a medias.",
+        text: "Un paquete es un archivo más metadatos: versión, dependencias y archivos que posee. El gestor resuelve el árbol, lo descarga de los repositorios de la distro y lo registra. Mezclar instaladores sueltos con el gestor es la forma habitual de dejar el sistema a medias. En cada distro, Practicar consola abre un prompt de esa familia: acepta su gestor y rechaza el de las otras.",
       },
       {
         kind: "kv",
